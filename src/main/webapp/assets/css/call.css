@@ -1,0 +1,364 @@
+/* Chris Library - Call UI Styles */
+
+/* ── Overlays ────────────────────────────────────── */
+.call-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.85);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+/* ── Incoming Call ───────────────────────────────── */
+.incoming-call-card {
+    background: #1a1a2e;
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    min-width: 320px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: pulse-ring 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4); }
+    50% { box-shadow: 0 0 0 20px rgba(76, 175, 80, 0); }
+}
+
+.incoming-call-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 auto 20px;
+    color: #fff;
+    overflow: hidden;
+}
+
+.incoming-avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.incoming-call-card .caller-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.incoming-call-card .call-type-label {
+    color: #aaa;
+    font-size: 0.95rem;
+    margin-bottom: 32px;
+}
+
+.incoming-call-actions {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+}
+
+.call-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.call-btn:hover {
+    transform: scale(1.1);
+}
+
+.call-btn-accept {
+    background: #4CAF50;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+.call-btn-decline {
+    background: #f44336;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
+}
+
+.call-btn-end {
+    background: #f44336;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
+}
+
+.call-btn-mute {
+    background: #555;
+    color: #fff;
+}
+
+.call-btn-mute.active {
+    background: #ff9800;
+}
+
+.call-btn-camera {
+    background: #555;
+    color: #fff;
+}
+
+.call-btn-camera.active {
+    background: #ff9800;
+}
+
+.call-btn-fullscreen {
+    background: #555;
+    color: #fff;
+}
+
+.call-btn-label {
+    font-size: 0.7rem;
+    margin-top: 6px;
+    color: #ccc;
+    text-align: center;
+}
+
+/* ── Outgoing / Active Call ──────────────────────── */
+.call-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.call-screen .caller-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.call-screen #callState {
+    color: #aaa;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.call-screen #callDuration {
+    font-size: 2rem;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 32px;
+}
+
+.call-controls {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+}
+
+.call-controls-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ── Video Layout ────────────────────────────────── */
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-container .local-video {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 160px;
+    height: 120px;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.3);
+    object-fit: cover;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* ── Fullscreen Video Call ───────────────────────── */
+#activeCallOverlay:fullscreen,
+#activeCallOverlay:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+}
+
+#activeCallOverlay:fullscreen .video-container,
+#activeCallOverlay:-webkit-full-screen .video-container {
+    width: 100%;
+    height: 100%;
+}
+
+#activeCallOverlay:fullscreen .video-container .local-video,
+#activeCallOverlay:-webkit-full-screen .video-container .local-video {
+    width: 200px;
+    height: 150px;
+}
+
+@media (max-width: 576px) {
+    #activeCallOverlay:fullscreen .video-container .local-video,
+    #activeCallOverlay:-webkit-full-screen .video-container .local-video {
+        width: 120px;
+        height: 90px;
+        top: 8px;
+        right: 8px;
+    }
+}
+
+/* ── Call Button (in member list / chat) ─────────── */
+.btn-call {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-call:hover {
+    transform: scale(1.05);
+}
+
+.btn-call-voice {
+    background: #4CAF50;
+    color: #fff;
+}
+
+.btn-call-video {
+    background: #2196F3;
+    color: #fff;
+}
+
+.btn-call:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ── Online Status Dot ───────────────────────────── */
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+}
+
+.status-dot.online { background: #4CAF50; }
+.status-dot.offline { background: #9e9e9e; }
+.status-dot.in-call { background: #ff9800; }
+
+/* ── Call History ────────────────────────────────── */
+.call-history-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.15s;
+}
+
+.call-history-item:hover {
+    background: #f8f9fa;
+}
+
+.call-history-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.call-history-icon.missed { background: #ffebee; color: #f44336; }
+.call-history-icon.outgoing { background: #e8f5e9; color: #4CAF50; }
+.call-history-icon.incoming { background: #e3f2fd; color: #2196F3; }
+
+.call-history-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.call-history-info .name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.call-history-info .detail {
+    color: #888;
+    font-size: 0.8rem;
+}
+
+.call-history-duration {
+    color: #888;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 576px) {
+    .incoming-call-card {
+        padding: 32px 24px;
+        min-width: auto;
+        margin: 16px;
+    }
+
+    .incoming-call-avatar {
+        width: 72px;
+        height: 72px;
+        font-size: 2rem;
+    }
+
+    .call-btn {
+        width: 56px;
+        height: 56px;
+    }
+
+    .video-container .local-video {
+        width: 100px;
+        height: 75px;
+        top: 8px;
+        right: 8px;
+    }
+
+    .call-controls {
+        gap: 16px;
+    }
+}

@@ -1,0 +1,14 @@
+# Google OAuth Secrets
+src/main/webapp/WEB-INF/google-oauth.properties
+*.properties.secret
+
+# Target build output
+target/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.nb-gradle/
+nbproject/private/
+build/
